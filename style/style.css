@@ -797,33 +797,46 @@ header ul.nav-links li {
 
 .container-certificate {
     width: 90%;
+    max-width: 1200px;
     margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 40px 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 250px;
+    justify-items: stretch;
+    align-items: stretch;
+    gap: 40px;
 }
 
 .field-certificate {
-    width: 27%;
+    width: 100%;
     height: 250px;
     position: relative;
+    overflow: hidden;
+    border-radius: 6px;
 }
 
 .field-certificate img:nth-child(1) {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
-    height: 250px;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
 .field-certificate .icon-eye {
     width: 100%;
-    height: 250px;
+    height: 100%;
     position: absolute;
+    top: 0;
+    left: 0;
     background-color: #666;
     text-align: center;
-    line-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     opacity: 0;
     transition: opacity .3s;
 }
@@ -1100,6 +1113,19 @@ textarea:focus {
         padding: 8px 16px;
         font-size: 13px;
     }
+
+    /* CERTIFICATE TABLET */
+    .container-certificate {
+        width: 90%;
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 240px;
+        gap: 32px;
+    }
+
+    .field-certificate {
+        height: 240px;
+    }
+    /* CERTIFICATE TABLET */
 }
 
 /* MAX WIDTH 600PX (MOBILE)*/
@@ -1331,11 +1357,15 @@ textarea:focus {
     }
 
     .container-certificate {
-        gap: 24px 0;
+        width: 85%;
+        grid-template-columns: 1fr;
+        grid-auto-rows: 210px;
+        gap: 24px;
     }
 
     .field-certificate {
         width: 100%;
+        height: 210px;
     }
 
     .field-overlay-certificate {
