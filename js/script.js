@@ -297,7 +297,7 @@ function startBgmAutoplay() {
                     if (!s) s = t;
                     const e = t - s;
                     const v = Math.min(e / d, 1);
-                    audio.volume = v * 0.5;
+                    audio.volume = v * 0.1;
                     if (e < d) requestAnimationFrame(f);
                     else updateBgmToggleIcon();
                 }
@@ -310,7 +310,7 @@ function startBgmAutoplay() {
         bgmStarted = true;
         setTimeout(function() {
             audio.muted = false;
-            audio.volume = 0.5;
+            audio.volume = 0.1;
             updateBgmToggleIcon();
         }, 500);
     }
@@ -345,7 +345,7 @@ if (bgmToggle) {
                 p.then(function () {
                     bgmEl.muted = false;
                     let v = bgmEl.volume;
-                    const target = 0.5;
+                    const target = 0.1;
                     const step = 0.1;
                     const interval = setInterval(function () {
                         v = Math.min(target, v + step);
@@ -355,7 +355,7 @@ if (bgmToggle) {
                 }).catch(function (err) { console.warn('Play failed', err); });
             } else {
                 bgmEl.muted = false;
-                bgmEl.volume = 0.5;
+                bgmEl.volume = 0.1;
                 updateBgmToggleIcon();
             }
         } else {
